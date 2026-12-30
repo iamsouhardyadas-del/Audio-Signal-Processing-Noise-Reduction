@@ -417,4 +417,155 @@ $$
 \frac{
 \displaystyle\sum_{n=0}^{N-1}x[n]^2
 }{
-\displaystyle\sum_{
+\displaystyle\sum_{n=0}^{N-1}e[n]^2
+}
+\right)
+$$
+
+**Note:** This estimation treats all differences between the original and processed signals, including filter-induced signal distortion, as residual error. Therefore, it is a comparative metric rather than a perfect measurement of noise removal.
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later recommended.
+- Git.
+- VS Code or another Python IDE.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/iamsouhardyadas-del/Audio-Signal-Processing-Noise-Reduction.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd Audio-Signal-Processing-Noise-Reduction
+```
+
+### Step 3: Create a Virtual Environment (Optional)
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## How to Run
+
+### Graphical User Interface
+
+Run the following command:
+
+```bash
+python gui.py
+```
+
+The application window will open.
+
+1. Click **Load Audio**.
+2. Select a WAV audio file.
+3. View the audio information.
+4. Click **Process Audio**.
+5. Review the processing results and SNR values.
+6. Click **View Waveforms** to compare the signals.
+7. Use the playback controls to listen to the original, noisy, and filtered audio.
+
+### Command-Line Version
+
+The command-line implementation can also be executed using:
+
+```bash
+python main.py
+```
+
+### Audio Input
+
+Place your own WAV audio file inside the `audio` folder, or select an audio file directly through the GUI.
+
+---
+
+## Results and Analysis
+
+The system produces five signals for comparison:
+
+1. Original Audio
+2. Noisy Audio
+3. Low-Pass Filtered Audio
+4. High-Pass Filtered Audio
+5. Band-Pass Filtered Audio
+
+The generated waveforms allow visual comparison of amplitude variations before and after filtering.
+
+The audio playback functionality provides an additional way to evaluate the differences between the processed signals.
+
+SNR calculations provide numerical estimates of signal quality and help compare the effects of the different filtering techniques.
+
+Actual results may vary depending on the input audio, generated noise, and selected filter parameters.
+
+---
+
+## Applications
+
+The concepts demonstrated in this project are relevant to:
+
+- Digital audio processing.
+- Speech signal processing.
+- Noise reduction and audio enhancement.
+- Communication systems.
+- Biomedical signal processing.
+- Audio analysis and filtering applications.
+
+---
+
+## Limitations
+
+- Noise is artificially generated using Gaussian white noise.
+- The current implementation uses offline audio processing rather than real-time filtering.
+- The output SNR calculation includes both residual noise and signal distortion.
+- Filter performance depends on the selected cutoff frequencies and input audio characteristics.
+- The current audio loader is primarily designed for WAV input.
+
+---
+
+## Future Improvements
+
+- Implement real-time audio noise reduction.
+- Introduce adaptive filtering techniques such as LMS and RLS.
+- Explore FIR and IIR filter comparisons.
+- Implement frequency-domain noise reduction using FFT.
+- Add spectrogram visualisation.
+- Support additional audio formats.
+- Introduce adjustable filter parameters through the GUI.
+- Improve noise estimation and output SNR evaluation.
+
+---
+
+## Author
+
+Souhardya Das
+
+B.Tech – Electronics and Communication Engineering
+
+GitHub: [@iamsouhardyadas-del](https://github.com/iamsouhardyadas-del)
+
+---
+
+## Acknowledgement
+
+This project was developed as a practical exploration of Digital Signal Processing, audio signal analysis, and digital filtering using Python.
