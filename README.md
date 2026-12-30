@@ -1,6 +1,8 @@
 # Audio Signal Processing & Noise Reduction
 
-A Python-based Digital Signal Processing (DSP) project that explores audio signal analysis, artificial noise generation, and noise reduction using Butterworth digital filters. The application introduces Gaussian white noise into an input audio signal, processes the noisy signal using Low-Pass, High-Pass, and Band-Pass filters, and evaluates the results using signal analysis techniques and Signal-to-Noise Ratio (SNR) calculations.
+A Python-based Digital Signal Processing (DSP) project that explores audio signal analysis, artificial noise generation, and noise reduction using Butterworth digital filters.
+
+The application introduces Gaussian white noise into an input audio signal, processes the noisy signal using Low-Pass, High-Pass, and Band-Pass filters, and evaluates the results using signal analysis techniques and Signal-to-Noise Ratio (SNR) calculations.
 
 The project also features a graphical user interface (GUI) developed using Tkinter, allowing users to load audio files, perform signal processing, visualise waveforms, analyse signal parameters, and listen to the original and processed audio.
 
@@ -64,24 +66,28 @@ The primary objectives of this project are:
 ## Features
 
 ### 1. Audio Loading
+
 - Load WAV audio files from the local system.
 - Extract sampling frequency and audio duration.
 - Convert stereo audio into mono for simplified processing.
 - Display basic audio information.
 
 ### 2. Noise Generation
+
 - Generate artificial Gaussian white noise.
 - Control the noise level.
 - Add generated noise to the original audio signal.
 - Produce a noisy audio signal for further processing.
 
 ### 3. Digital Filtering
+
 - Implement Butterworth Low-Pass filtering.
 - Implement Butterworth High-Pass filtering.
 - Implement Butterworth Band-Pass filtering.
 - Process noisy audio using different frequency ranges.
 
 ### 4. Signal Analysis
+
 - Calculate peak amplitude.
 - Calculate peak-to-peak amplitude.
 - Calculate Root Mean Square (RMS).
@@ -90,6 +96,7 @@ The primary objectives of this project are:
 - Calculate SNR improvement.
 
 ### 5. Waveform Visualisation
+
 - Plot the original audio waveform.
 - Plot the noisy audio waveform.
 - Plot Low-Pass filtered audio.
@@ -98,6 +105,7 @@ The primary objectives of this project are:
 - Compare the signals over the same time interval.
 
 ### 6. Audio Playback
+
 - Play the original audio.
 - Play the noisy audio.
 - Listen to Low-Pass filtered audio.
@@ -106,6 +114,7 @@ The primary objectives of this project are:
 - Stop audio playback.
 
 ### 7. Graphical User Interface
+
 - Interactive desktop interface using Tkinter.
 - Audio file selection through a file dialog.
 - Dedicated controls for audio processing.
@@ -134,7 +143,6 @@ The primary objectives of this project are:
 Audio-Signal-Processing-Noise-Reduction/
 │
 ├── audio/
-│   └── test_audio.wav
 │
 ├── main.py
 ├── gui.py
@@ -164,6 +172,8 @@ Audio-Signal-Processing-Noise-Reduction/
 | `visualisation.py` | Generates waveform comparisons |
 | `requirements.txt` | Contains the required Python dependencies |
 
+**Note:** The `audio` folder is used for storing local audio input files. Audio recordings are not included in the repository.
+
 ---
 
 ## Digital Signal Processing Concepts
@@ -174,51 +184,53 @@ An audio signal is represented as a discrete sequence of samples obtained by sam
 
 The discrete-time signal can be represented as:
 
-\[
+$$
 x[n] = x(nT_s)
-\]
+$$
 
 Where:
 
-- \(x[n]\) = Discrete audio signal
-- \(T_s\) = Sampling period
-- \(n\) = Sample index
+- $x[n]$ = Discrete audio signal
+- $T_s$ = Sampling period
+- $n$ = Sample index
 
 The sampling frequency is:
 
-\[
+$$
 f_s = \frac{1}{T_s}
-\]
+$$
 
-In this project, the audio is processed digitally using its sampled amplitude values.
+The relationship between sampling frequency and sampling period determines how frequently the continuous-time signal is sampled.
+
+In this project, audio is processed digitally using its sampled amplitude values.
 
 ### 2. Gaussian White Noise
 
 White noise is a random signal containing frequency components distributed across a broad frequency range.
 
-Gaussian white noise is generated using a normal probability distribution.
+Gaussian white noise is generated using a normal probability distribution:
 
-\[
-n[n] \sim \mathcal{N}(0,\sigma^2)
-\]
+$$
+w[n] \sim \mathcal{N}(0,\sigma^2)
+$$
 
 Where:
 
-- \(n[n]\) = Noise sample
-- \(\sigma\) = Standard deviation
-- \(\mathcal{N}\) = Normal distribution
+- $w[n]$ = Noise sample
+- $\sigma$ = Standard deviation
+- $\mathcal{N}$ = Normal distribution
 
 The noisy signal is obtained by adding noise to the original signal:
 
-\[
-y[n] = x[n] + n[n]
-\]
+$$
+y[n] = x[n] + w[n]
+$$
 
 Where:
 
-- \(x[n]\) = Original audio
-- \(n[n]\) = Generated noise
-- \(y[n]\) = Noisy audio
+- $x[n]$ = Original audio
+- $w[n]$ = Generated noise
+- $y[n]$ = Noisy audio
 
 This allows the system to simulate noise contamination in an audio signal.
 
@@ -256,6 +268,7 @@ The complete processing sequence is:
 A Low-Pass Filter allows frequencies below a specified cutoff frequency to pass while attenuating frequencies above it.
 
 **Implementation parameters:**
+
 - Filter type: Butterworth
 - Cutoff frequency: 3000 Hz
 
@@ -266,6 +279,7 @@ It is useful for reducing higher-frequency components in a noisy signal.
 A High-Pass Filter allows frequencies above a specified cutoff frequency to pass while attenuating frequencies below it.
 
 **Implementation parameters:**
+
 - Filter type: Butterworth
 - Cutoff frequency: 3000 Hz
 
@@ -276,6 +290,7 @@ It is useful for examining higher-frequency components and reducing lower-freque
 A Band-Pass Filter allows frequencies within a specified frequency range to pass while attenuating frequencies outside that range.
 
 **Implementation parameters:**
+
 - Lower cutoff frequency: 300 Hz
 - Upper cutoff frequency: 3000 Hz
 
@@ -295,216 +310,111 @@ This approach avoids phase delay in the offline filtered output.
 
 The project calculates several important parameters to understand the behaviour of the audio signal.
 
+Let:
+
+- $x[n]$ = Input discrete-time signal
+- $N$ = Total number of samples
+- $n$ = Sample index
+
 ### 1. Peak Amplitude
 
-The maximum absolute amplitude of the signal.
+Peak amplitude represents the maximum absolute amplitude of the signal.
 
-\[
-A_{peak} = \max |x[n]|
-\]
+$$
+A_{\text{peak}} =
+\max_{0 \leq n < N} |x[n]|
+$$
 
 ### 2. Peak-to-Peak Amplitude
 
-The difference between the maximum and minimum signal amplitudes.
+Peak-to-peak amplitude represents the difference between the maximum and minimum signal amplitudes.
 
-\[
-A_{pp} = x_{max} - x_{min}
-\]
+$$
+A_{\text{pp}} = x_{\max} - x_{\min}
+$$
+
+Where:
+
+- $x_{\max}$ = Maximum signal amplitude
+- $x_{\min}$ = Minimum signal amplitude
 
 ### 3. Root Mean Square (RMS)
 
-RMS represents the effective amplitude of the signal.
+RMS represents the effective amplitude of the signal and provides a measure of its average magnitude.
 
-\[
-x_{RMS} =
-\sqrt{\frac{1}{N}\sum_{n=0}^{N-1}x[n]^2}
-\]
+$$
+x_{\text{RMS}} =
+\sqrt{
+\frac{1}{N}
+\sum_{n=0}^{N-1} x[n]^2
+}
+$$
 
 ### 4. Signal Energy
 
 Signal energy is calculated by summing the squared amplitude of all samples.
 
-\[
-E = \sum_{n=0}^{N-1}x[n]^2
-\]
+$$
+E = \sum_{n=0}^{N-1} x[n]^2
+$$
 
 ### 5. Signal Power
 
-Average signal power is calculated as:
+Average signal power is calculated as the mean of the squared sample amplitudes.
 
-\[
-P = \frac{1}{N}\sum_{n=0}^{N-1}x[n]^2
-\]
+$$
+P = \frac{1}{N}
+\sum_{n=0}^{N-1} x[n]^2
+$$
 
 ### 6. Signal-to-Noise Ratio (SNR)
 
-SNR measures the ratio of signal power to noise power in decibels.
+SNR measures the ratio of signal power to noise power, expressed in decibels (dB).
 
-\[
-SNR = 10\log_{10}
-\left(\frac{P_{signal}}{P_{noise}}\right)
-\]
+$$
+\text{SNR}_{\text{dB}} =
+10\log_{10}
+\left(
+\frac{P_{\text{signal}}}
+{P_{\text{noise}}}
+\right)
+$$
+
+Where:
+
+- $P_{\text{signal}}$ = Average signal power
+- $P_{\text{noise}}$ = Average noise power
 
 A higher SNR generally indicates a stronger signal relative to noise.
 
 ### 7. SNR Improvement
 
-The change in SNR is calculated as:
+SNR improvement represents the change in SNR after processing.
 
-\[
-\Delta SNR = SNR_{output} - SNR_{input}
-\]
+$$
+\Delta \text{SNR} =
+\text{SNR}_{\text{output}}
+-
+\text{SNR}_{\text{input}}
+$$
 
-In this project, output SNR is estimated using the difference between the original and processed signals:
+A positive value indicates an increase in the estimated SNR, whereas a negative value indicates a decrease.
 
-\[
-e[n] = x[n] - x_{processed}[n]
-\]
+In this project, the output SNR is estimated using the difference between the original and processed signals.
 
-Therefore, this estimate treats all differences, including filter-induced signal distortion, as residual error. It is a comparative metric rather than a perfect measurement of noise removal.
+The residual error is calculated as:
 
----
+$$
+e[n] = x[n] - x_{\text{processed}}[n]
+$$
 
-## Installation and Setup
+The estimated output SNR is:
 
-### Prerequisites
-
-- Python 3.10 or later recommended.
-- Git.
-- VS Code or another Python IDE.
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/iamsouhardyadas-del/Audio-Signal-Processing-Noise-Reduction.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd Audio-Signal-Processing-Noise-Reduction
-```
-
-### Step 3: Create a Virtual Environment (Optional)
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### Step 4: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## How to Run
-
-### Graphical User Interface
-
-Run the following command:
-
-```bash
-python gui.py
-```
-
-The application window will open.
-
-1. Click **Load Audio**.
-2. Select a WAV audio file.
-3. View the audio information.
-4. Click **Process Audio**.
-5. Review the processing results and SNR values.
-6. Click **View Waveforms** to compare the signals.
-7. Use the playback controls to listen to the original, noisy, and filtered audio.
-
-### Command-Line Version
-
-The command-line implementation can also be executed using:
-
-```bash
-python main.py
-```
-
-### Audio Input
-
-Place your own WAV audio file inside the `audio` folder, or select an audio file directly through the GUI.
-
----
-
-## Results and Analysis
-
-The system produces five signals for comparison:
-
-1. Original Audio
-2. Noisy Audio
-3. Low-Pass Filtered Audio
-4. High-Pass Filtered Audio
-5. Band-Pass Filtered Audio
-
-The generated waveforms allow visual comparison of amplitude variations before and after filtering.
-
-The audio playback functionality provides an additional way to evaluate the differences between the processed signals.
-
-SNR calculations provide numerical estimates of signal quality and help compare the effects of the different filtering techniques.
-
-Actual results may vary depending on the input audio, generated noise, and selected filter parameters.
-
----
-
-## Applications
-
-The concepts demonstrated in this project are relevant to:
-
-- Digital audio processing.
-- Speech signal processing.
-- Noise reduction and audio enhancement.
-- Communication systems.
-- Biomedical signal processing.
-- Audio analysis and filtering applications.
-
----
-
-## Limitations
-
-- Noise is artificially generated using Gaussian white noise.
-- The current implementation uses offline audio processing rather than real-time filtering.
-- The output SNR calculation includes both residual noise and signal distortion.
-- Filter performance depends on the selected cutoff frequencies and input audio characteristics.
-- The current audio loader is primarily designed for WAV input.
-
----
-
-## Future Improvements
-
-- Implement real-time audio noise reduction.
-- Introduce adaptive filtering techniques such as LMS and RLS.
-- Explore FIR and IIR filter comparisons.
-- Implement frequency-domain noise reduction using FFT.
-- Add spectrogram visualisation.
-- Support additional audio formats.
-- Introduce adjustable filter parameters through the GUI.
-- Improve noise estimation and output SNR evaluation.
-
----
-
-## Author
-
-**Souhardya Das**
-
-B.Tech – Electronics and Communication Engineering
-
-GitHub: [@iamsouhardyadas-del](https://github.com/iamsouhardyadas-del)
-
----
-
-## Acknowledgement
-
-This project was developed as a practical exploration of Digital Signal Processing, audio signal analysis, and digital filtering using Python.
+$$
+\text{SNR}_{\text{output}} =
+10\log_{10}
+\left(
+\frac{
+\displaystyle\sum_{n=0}^{N-1}x[n]^2
+}{
+\displaystyle\sum_{
